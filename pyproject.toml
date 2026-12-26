@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cad2robot-cli"
+version = "0.1.0"
+description = "Headless CAD-export to URDF/MJCF converter for robotics pipelines"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "trimesh",
+    "lxml",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+cad2robot-cli = "cad2robot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
